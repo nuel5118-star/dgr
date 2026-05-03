@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  background: #080810;
+  color: #e2e2f0;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d0d1a; }
+::-webkit-scrollbar-thumb { background: #2e2e60; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #7c6af7; }
+
+.glass {
+  background: rgba(18, 18, 42, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(124, 106, 247, 0.12);
+}
+
+.glow {
+  box-shadow: 0 0 30px rgba(124, 106, 247, 0.15);
+}
+
+.btn-primary {
+  @apply bg-accent hover:bg-accent-hover text-white font-medium px-4 py-2 rounded-lg transition-all duration-200 flex items-center gap-2;
+}
+
+.btn-secondary {
+  @apply bg-base-700 hover:bg-base-600 text-gray-300 hover:text-white font-medium px-4 py-2 rounded-lg border border-base-600 hover:border-accent/30 transition-all duration-200 flex items-center gap-2;
+}
+
+.btn-danger {
+  @apply bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 font-medium px-4 py-2 rounded-lg border border-rose-500/20 transition-all duration-200 flex items-center gap-2;
+}
+
+.input {
+  @apply bg-base-800 border border-base-600 focus:border-accent/50 focus:outline-none text-white placeholder-gray-600 rounded-lg px-3 py-2 w-full transition-colors;
+}
+
+.card {
+  @apply bg-base-800 border border-base-600 rounded-xl p-5;
+}
+
+.stat-card {
+  @apply bg-base-800 border border-base-600 rounded-xl p-5 flex flex-col gap-1;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-active { @apply bg-emerald-500/15 text-emerald-400; }
+.badge-draft { @apply bg-gray-500/15 text-gray-400; }
+.badge-paused { @apply bg-amber-500/15 text-amber-400; }
+.badge-completed { @apply bg-sky-500/15 text-sky-400; }
+.badge-replied { @apply bg-accent/15 text-accent; }
+.badge-bounced { @apply bg-rose-500/15 text-rose-400; }
+.badge-blacklisted { @apply bg-rose-500/15 text-rose-400; }
+.badge-unsubscribed { @apply bg-orange-500/15 text-orange-400; }
+.badge-removed { @apply bg-gray-500/15 text-gray-500; }
+
+textarea.input { resize: vertical; min-height: 120px; font-family: 'DM Sans', sans-serif; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 106, 247, 0); }
+  50% { box-shadow: 0 0 20px 4px rgba(124, 106, 247, 0.2); }
+}
+
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
